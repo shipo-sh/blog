@@ -1,0 +1,7 @@
+dist/
+.astro/
+node_modules/
+.DS_Store
+.env*
+# Written by the build (integrations/csp.mjs)
+csp.caddy

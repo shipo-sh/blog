@@ -1,0 +1,38 @@
+---
+/* What every page puts in its <head>: fonts, icons, title, languages, address, data for search engines. */
+import { onePath } from '@/lib/paths';
+// The two latin faces every page paints first: fetched with the HTML rather than after the stylesheet, so the text
+// does not swap fonts (and shift) once it is on screen. Same files as the @font-face rules of global.css.
+import fontSans from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import fontDisplay from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+interface Props { title: string; description: string; lang: string; alternates: { code: string; path: string }[]; /** What the page is, for search engines (schema.org). */ data?: object; image?: string; type?: string; hidden?: boolean }
+const { title, description, lang, alternates, data, image, type = 'website', hidden } = Astro.props;
+const url = (path: string) => new URL(onePath(path), Astro.site).href;
+const here = url(Astro.url.pathname.replace(/\.html$/, ''));
+---
+<meta charset="utf-8" />
+<script is:inline>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="preload" href={fontSans} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={fontDisplay} as="font" type="font/woff2" crossorigin />
+<meta name="theme-color" content="#ffffff" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{hidden && <meta name="robots" content="noindex" />}
+<meta property="og:site_name" content="Shipo Blog" />
+<meta property="og:type" content={type} />
+<meta property="og:url" content={here} />
+<meta property="og:locale" content={lang} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+<meta name="twitter:card" content="summary_large_image" />
+{alternates.map((l) => <link rel="alternate" hreflang={l.code} href={url(l.path)} />)}
+{alternates.length > 1 && <link rel="alternate" hreflang="x-default" href={url(alternates.find((l) => l.code === 'en')!.path)} />}
+<link rel="alternate" type="application/rss+xml" title="Shipo Blog" href={lang === 'fr' ? '/rss.xml' : '/en/rss.xml'} />
+{!hidden && <link rel="canonical" href={here} />}
+{data && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')} />}

@@ -1,0 +1,13 @@
+---
+/*
+ * Wordmark « shipo », identity Duo. Inline, so it takes the text colour; on the link's hover or focus the chain pulls
+ * tight (global.css, .shipo-logo). `height` is the rendered height in px; it picks the drawing made for that width.
+ */
+import { wordmark, WORDMARK_RATIO } from '@/lib/duo';
+interface Props { class?: string; height?: number }
+const { class: cls = '', height = 26 } = Astro.props;
+const { viewBox, inner } = wordmark(height * WORDMARK_RATIO);
+---
+<span class:list={['inline-flex items-center leading-none', cls]} role="img" aria-label="Shipo">
+  <svg viewBox={viewBox} class="shipo-logo w-auto shrink-0" style={`height:${height}px`} fill="currentColor" aria-hidden="true" set:html={inner} />
+</span>

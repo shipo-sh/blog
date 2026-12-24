@@ -1,0 +1,4 @@
+[deploy]
+port = 8080
+healthcheck = "/"
+replicas = 2

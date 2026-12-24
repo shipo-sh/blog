@@ -1,0 +1,62 @@
+---
+/* One article: its painting, its title, the text, then what to do next. */
+import { render } from 'astro:content';
+import Blog from '@/layouts/Blog.astro';
+import Scene from './Scene.astro';
+import { cardOf } from '@/lib/card';
+import { COPY, href, otherOf, SITE, type Lang } from '@/lib/copy';
+import { day, minutes, postsIn, slugOf, type Post } from '@/lib/posts';
+interface Props { post: Post; lang: Lang }
+const { post, lang } = Astro.props;
+const t = COPY[lang], { title, description, date, updated, scene, at, twin } = post.data;
+const { Content } = await render(post);
+const more = (await postsIn(lang)).filter((p) => p.id !== post.id).slice(0, 3);
+const card = await cardOf(scene);
+const data = { '@type': 'BlogPosting', headline: title, description, inLanguage: lang, datePublished: date.toISOString(), dateModified: (updated ?? date).toISOString(), image: new URL(card, Astro.site).href, author: { '@type': 'Organization', name: 'Shipo', url: SITE }, publisher: { '@type': 'Organization', name: 'Shipo', url: SITE } };
+---
+<Blog lang={lang} title={`${title} | Shipo`} description={description} path={href(lang, slugOf(post))} other={twin && href(otherOf(lang), twin)} data={data} image={card} type="article">
+  <article class="mx-auto max-w-[1160px] px-5 pt-5 md:px-10 md:pt-8">
+    <Scene name={scene} at={at} sizes="(max-width: 1160px) 100vw, 1080px" eager class="aspect-[16/6.500] w-full rounded-[22px] max-sm:aspect-[16/10]" />
+    <div class="mx-auto max-w-[720px]">
+      <h1 class="mt-9 text-[clamp(2.2rem,5vw,3.4rem)] leading-[1.05] tracking-[-0.04em] text-ecume md:mt-12">{title}</h1>
+      <p class="mt-5 text-[20px] leading-[1.55] text-sel">{description}</p>
+      <p class="mt-5 text-[14.5px] text-brume">{t.by}, {day(date, lang)}. {t.read(minutes(post))}.{updated && ` ${t.updated} ${day(updated, lang)}.`}</p>
+      <div class="post mt-10 border-t border-bastingage pt-10" data-copy={t.copy} data-copied={t.copied} data-say={t.say}><Content /></div>
+      <aside class="mt-20 rounded-[18px] bg-pont p-7 md:p-9">
+        <h2 class="text-[26px] tracking-[-0.03em] text-ecume">{t.end.title}</h2>
+        <p class="mt-2 text-[16.5px]">{t.end.text}</p>
+        <a href={t.joinHref} class="mt-5 inline-flex h-11 items-center rounded-full bg-ecume px-5 text-[15px] font-medium text-abysse hover:opacity-90">{t.join}</a>
+      </aside>
+      <section class="mt-16 pb-24">
+        {more.length > 0 && <>
+          <h2 class="text-[22px] tracking-[-0.025em] text-ecume">{t.more}</h2>
+          <ul class="mt-3 border-t border-bastingage">{more.map((p) => <li class="border-b border-bastingage"><a href={href(lang, slugOf(p))} class="group flex flex-wrap items-baseline justify-between gap-x-6 py-4"><span class="text-[17px] text-ecume underline-offset-4 group-hover:underline">{p.data.title}</span><span class="text-[14.5px] text-brume">{day(p.data.date, lang)}</span></a></li>)}</ul>
+        </>}
+        <a href={href(lang)} class="mt-6 inline-block text-[15.5px] text-maree underline underline-offset-4">{t.all}</a>
+      </section>
+    </div>
+  </article>
+</Blog>
+
+<script>
+  const post = document.querySelector<HTMLElement>('.post')!, words = post.dataset;
+  // A copy button on every code block and on every sentence for an agent (a quote).
+  const button = (text: string) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'post-copy'; b.textContent = words.copy!;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text); } catch { return; }
+      b.textContent = words.copied!;
+      setTimeout(() => { b.textContent = words.copy!; }, 1500);
+    });
+    return b;
+  };
+  post.querySelectorAll('pre').forEach((pre) => {
+    const frame = document.createElement('div'); frame.className = 'post-code';
+    pre.replaceWith(frame); frame.append(pre, button(pre.innerText));
+  });
+  post.querySelectorAll('blockquote').forEach((q) => {
+    const text = q.innerText.trim(), label = document.createElement('div'); label.className = 'say'; label.textContent = words.say!;
+    q.prepend(label); q.append(button(text));
+  });
+</script>

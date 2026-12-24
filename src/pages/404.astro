@@ -1,0 +1,11 @@
+---
+/* Any address that does not exist (Caddyfile, handle_errors). Both languages: the address does not say which one. */
+import Blog from '@/layouts/Blog.astro';
+---
+<Blog lang="en" title="Page not found | Shipo" description="This page does not exist." path="/404" hidden>
+  <div class="mx-auto max-w-[760px] px-5 py-24 md:px-10">
+    <h1 class="text-[clamp(2.1rem,4.4vw,3.2rem)] text-ecume">Nothing here.</h1>
+    <p class="mt-4 text-lg">This page does not exist, or has moved. Cette page n’existe pas, ou a changé d’adresse.</p>
+    <p class="mt-8 flex flex-wrap gap-6 text-maree"><a href="/en/" class="underline underline-offset-4">All articles</a><a href="/" class="underline underline-offset-4">Tous les articles</a></p>
+  </div>
+</Blog>

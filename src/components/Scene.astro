@@ -1,0 +1,9 @@
+---
+/* A painting of Shipo's site: it fills its place and is cropped, never squeezed. Decoration: no text for it. */
+import { Image } from 'astro:assets';
+interface Props { name: string; /** What stays in view when cropped, across and down. */ at?: string; sizes: string; /** At the top of a page: load it at once. */ eager?: boolean; class?: string }
+const { name, at = '50% 100%', sizes, eager = false, class: cls } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('/src/assets/scenes/*.webp', { eager: true });
+const picture = all[`/src/assets/scenes/${name}.webp`].default;
+---
+<div class:list={['overflow-hidden', cls]}><Image src={picture} alt="" widths={[600, 1000, 1500, picture.width]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} class="size-full object-cover" style={`object-position:${at}`} /></div>

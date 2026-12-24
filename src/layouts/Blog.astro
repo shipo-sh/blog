@@ -1,0 +1,39 @@
+---
+/* The frame of every page: the bar, the page, the way back to Shipo. The colours are in blog.css. */
+import '@/styles/blog.css';
+import Head from './Head.astro';
+import Logo from '@/components/Logo.astro';
+import { COPY, href, otherOf, SITE, type Lang } from '@/lib/copy';
+interface Props { lang: Lang; title: string; description: string; /** Its own address, then the other language's. */ path: string; other?: string; data?: object; image?: string; type?: string; hidden?: boolean }
+const { lang, title, description, path, other, data, image, type, hidden } = Astro.props;
+const t = COPY[lang], site = lang === 'fr' ? '' : '/en', twin = otherOf(lang);
+const alternates = hidden ? [] : [{ code: lang as string, path }, ...(other ? [{ code: twin, path: other }] : [])];
+const link = 'px-2 hover:text-ecume';
+---
+<!doctype html>
+<html lang={lang}>
+  <head><Head {title} {description} {lang} {alternates} {data} {image} {type} {hidden} /></head>
+  <body class="flex min-h-dvh flex-col antialiased">
+    <header class="border-b border-bastingage">
+      <div class="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-4 px-5 md:px-10">
+        <div class="flex items-center gap-3">
+          {/* The « p » hangs below the line: this puts the logo and « Blog » on one line. */}
+          <a href={`${SITE}${site}/`} class="translate-y-[1.9px] text-ecume" aria-label={t.site}><Logo height={24} /></a>
+          <a href={href(lang)} class="border-l border-bastingage pl-3 text-[18px] leading-6 text-brume hover:text-ecume">Blog</a>
+        </div>
+        <nav class="flex items-center gap-1 text-[14.5px] text-brume lg:gap-2">
+          <a href={`https://docs.shipo.sh${site && '/en/'}`} class:list={[link, 'max-sm:hidden']}>{t.docs}</a>
+          <a href={other ?? href(twin)} hreflang={twin} lang={twin} class={link}>{t.other}</a>
+          <a href={t.joinHref} class="ml-1 inline-flex h-9 items-center rounded-full bg-ecume px-4 text-[14px] font-medium whitespace-nowrap text-abysse hover:opacity-90">{t.join}</a>
+        </nav>
+      </div>
+    </header>
+    <main class="flex-1"><slot /></main>
+    <footer class="border-t border-bastingage">
+      <div class="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-7 text-[14px] text-brume md:px-10">
+        <span>© 2026 Plurency SAS</span>
+        <span class="flex gap-5"><a href={`${SITE}${site}/`} class="hover:text-ecume">shipo.sh</a><a href={lang === 'fr' ? '/rss.xml' : '/en/rss.xml'} class="hover:text-ecume">RSS</a></span>
+      </div>
+    </footer>
+  </body>
+</html>
