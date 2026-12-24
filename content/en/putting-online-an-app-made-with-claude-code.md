@@ -1,7 +1,7 @@
 ---
 title: Putting online an app made with Claude Code or Cursor
 description: It works on your computer. Here is what breaks on the day you put it online, and the prompt for your agent to take care of it with you.
-date: 2026-12-26T08:00:00Z
+date: 2026-12-24T13:00:00Z
 scene: deploy
 twin: mettre-en-ligne-une-app-faite-avec-claude-code
 ---

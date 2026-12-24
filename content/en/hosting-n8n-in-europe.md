@@ -1,7 +1,7 @@
 ---
 title: Hosting n8n in Europe, without losing an execution
 description: Installing n8n takes two minutes. Keeping it alive takes five settings people often discover too late. Here they are, with the command to install it.
-date: 2026-12-25T08:00:00Z
+date: 2026-12-24T12:00:00Z
 scene: quay
 twin: heberger-n8n-en-europe
 ---

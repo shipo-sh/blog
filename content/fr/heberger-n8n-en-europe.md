@@ -1,7 +1,7 @@
 ---
 title: Héberger n8n en Europe, sans perdre une exécution
 description: Installer n8n prend deux minutes. Le garder en vie demande cinq réglages que l’on découvre souvent trop tard. Les voici, avec la commande pour l’installer.
-date: 2026-12-25T08:00:00Z
+date: 2026-12-24T12:00:00Z
 scene: quay
 twin: hosting-n8n-in-europe
 ---
