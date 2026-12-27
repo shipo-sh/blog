@@ -42,7 +42,7 @@ n8n keeps the data of each execution, then [deletes the oldest](https://docs.n8n
 
 ## Installing it on Shipo
 
-On Shipo, n8n is a ready app with these settings already made: its Postgres database, its disk, a generated encryption key, the webhook address, and Paris time.
+On Shipo, [n8n is a ready app](https://www.shipo.sh/en/templates/n8n) with these settings already made: its Postgres database, its disk, a generated encryption key, the webhook address, and Paris time.
 
 First create a project, for example “tools”, in the [console](https://console.shipo.sh). Then:
 
