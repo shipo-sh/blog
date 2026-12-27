@@ -8,6 +8,8 @@
 	header X-Content-Type-Options nosniff
 	header Referrer-Policy strict-origin-when-cross-origin
 	header Strict-Transport-Security "max-age=31536000"
+	# Nothing here uses the camera, the microphone, the location, a payment sheet or USB: no script may ask.
+	header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 	import csp.caddy
 
 	# One address per page: no slash at the end, but for the two homes.
