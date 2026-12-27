@@ -42,7 +42,7 @@ n8n garde les données de chaque exécution, puis [supprime les plus anciennes](
 
 ## L’installer sur Shipo
 
-Sur Shipo, n8n est une app prête, avec ces réglages déjà faits : sa base Postgres, son disque, une clé de chiffrement générée, l’adresse des webhooks et l’heure de Paris.
+Sur Shipo, [n8n est une app prête](https://www.shipo.sh/templates/n8n), avec ces réglages déjà faits : sa base Postgres, son disque, une clé de chiffrement générée, l’adresse des webhooks et l’heure de Paris.
 
 Créez d’abord un projet, par exemple « outils », dans la [console](https://console.shipo.sh). Puis :
 
